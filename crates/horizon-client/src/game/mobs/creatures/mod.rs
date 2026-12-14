@@ -4128,7 +4128,11 @@ impl Game<'_> {
             m.health = h;
         }
         if let Some(v) = setup.variant {
-            m.extra.variant = v;
+            if m.species() == horizon_client::mobs::Species::Rabbit {
+                horizon_client::mobs::rabbit::set_variant(m, v);
+            } else {
+                m.extra.variant = v;
+            }
         }
         if let Some(owner) = setup.owner_mob {
             m.extra.counter2 = owner as i32;
@@ -4499,7 +4503,7 @@ impl Game<'_> {
             }
             // The rabbit's own draw above.
             if let Some(variant) = rabbit_variant {
-                child.extra.variant = variant;
+                horizon_client::mobs::rabbit::set_variant(child, variant);
             }
             if let Some(variant) = mooshroom {
                 child.extra.variant = variant;
